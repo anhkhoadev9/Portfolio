@@ -3,11 +3,11 @@ import { Mail, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import type { Profile } from '../types';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Web3Forms Access Key
-// Lấy key miễn phí tại: https://web3forms.com
-// Nhập email của bạn để nhận Access Key, sau đó paste vào đây.
+// Web3Forms Access Key — đọc từ file .env
+// Tên biến khớp hoàn toàn với key trong .env: VITE_WEB3FORMS_ACCESS_KEY
+// File .env đã được thêm vào .gitignore, an toàn khi push lên GitHub.
 // ─────────────────────────────────────────────────────────────────────────────
-const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE';
+const VITE_WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string;
 
 interface ContactProps {
   profile: Profile;
@@ -74,6 +74,12 @@ export const Contact: React.FC<ContactProps> = ({ profile }) => {
     e.preventDefault();
     if (!validate()) return;
 
+    if (!VITE_WEB3FORMS_ACCESS_KEY || VITE_WEB3FORMS_ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+      console.error('Chưa cấu hình VITE_WEB3FORMS_ACCESS_KEY trong file .env');
+      setSubmitStatus('error');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus(null);
 
@@ -85,7 +91,7 @@ export const Contact: React.FC<ContactProps> = ({ profile }) => {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
+          access_key: VITE_WEB3FORMS_ACCESS_KEY,
           name: formData.name,
           email: formData.email,
           subject: `[Portfolio] ${formData.subject}`,
