@@ -48,6 +48,7 @@ export const Projects: React.FC<ProjectsProps> = ({ projects }) => {
             </button>
           ))}
         </div>
+        
 
         {/* Projects Grid */}
         <div className="projects-grid">

@@ -2,9 +2,9 @@ import type { Profile, SkillCategory, Project, BlogPost } from '../types';
 import avatarImg from '../assets/avatar.png';
 
 // Import project images
-import proj1Img from '../assets/projects/ecommerce.png';
-import proj2Img from '../assets/projects/dashboard.png';
-import proj3Img from '../assets/projects/workspace.png';
+import proj1Img from '../assets/projects/systemqueue.jpg';
+import proj2Img from '../assets/projects/clothing.jpg';
+import proj3Img from '../assets/projects/workmanagement.jpeg';
 
 export const profileData: Profile = {
   name: "Huỳnh Anh Khoa",
@@ -75,30 +75,30 @@ export const projectsData: Project[] = [
     solution: "Sử dụng SignalR để tạo kết nối WebSocket thời gian thực giữa các client và server backend. Áp dụng kiến trúc Clean Architecture tách biệt logic nghiệp vụ, kết hợp CQRS (MediatR) để tối ưu việc đọc/ghi dữ liệu hàng đợi. Sử dụng PostgreSQL trên Supabase và triển khai Repository + Unit of Work.",
     result: "Hệ thống điều phối hàng đợi hoạt động mượt mà thời gian thực dưới 50ms trễ đồng bộ. Triển khai thành công bản fullstack hoàn chỉnh lên Render (Backend), Vercel (Frontend React) và Supabase (Database PostgreSQL)."
   },
+ {
+  id: "clothingstore-api",
+  title: "E-Commerce Clothing Store Web API",
+  description: "Hệ thống RESTful API bán quần áo trực tuyến sử dụng ASP.NET Core, SQL Server, hỗ trợ giỏ hàng, thanh toán và phân quyền người dùng.",
+  longDescription: "Dự án xây dựng hệ thống backend API hoàn chỉnh cho cửa hàng thời trang trực tuyến. Cung cấp các dịch vụ quản lý sản phẩm (quần áo), danh mục, giỏ hàng, xác thực người dùng bằng JWT và tích hợp cổng thanh toán.",
+  tags: ["C#", "ASP.NET Core API", "SQL Server", "EF Core", "JWT", "Swagger"],
+  category: "Backend",
+  image: proj2Img,
+  githubUrl: "https://github.com/anhkhoadev9/ClothingStore",
+  challenge: "Đảm bảo bảo mật thông tin người dùng và quản lý phân quyền (Admin/Customer) chặt chẽ cho các API quản lý sản phẩm, đơn hàng và thanh toán.",
+  solution: "Xây dựng hệ thống Authentication & Authorization sử dụng JSON Web Token (JWT) kết hợp Refresh Token để tăng cường bảo mật, đồng thời thiết kế role-based access control (RBAC) cho từng nhóm người dùng."
+},
   {
-    id: "bookstore-api",
-    title: "E-Commerce Bookstore Web API",
-    description: "Hệ thống RESTful API bán sách trực tuyến sử dụng ASP.NET Core, SQL Server, hỗ trợ giỏ hàng, thanh toán và phân quyền người dùng.",
-    longDescription: "Dự án xây dựng hệ thống backend API hoàn chỉnh cho cửa hàng sách trực tuyến. Cung cấp các dịch vụ quản lý danh mục sách, giỏ hàng, xác thực người dùng bằng JWT và tích hợp cổng thanh toán.",
-    tags: ["C#", "ASP.NET Core API", "SQL Server", "EF Core", "JWT", "Swagger"],
-    category: "Backend",
-    image: proj2Img,
-    githubUrl: "https://github.com/anhkhoadev9/BookStoreAPI",
-    challenge: "Bảo mật thông tin người dùng và quản lý phân quyền (Admin/Customer) một cách chặt chẽ cho các API quản lý sản phẩm và đơn hàng.",
-    solution: "Tích hợp hệ thống Authentication & Authorization sử dụng JSON Web Token (JWT) kết hợp với cơ chế Refresh Token để nâng cao bảo mật và tăng trải nghiệm đăng nhập không gián đoạn."
-  },
-  {
-    id: "taskflow-api",
-    title: "TaskFlow Project Management API",
-    description: "Hệ thống quản lý công việc và dự án áp dụng Clean Architecture, hỗ trợ kéo thả Kanban, gán task và báo cáo tiến độ.",
-    longDescription: "Hệ thống backend API quản lý công việc nhóm cho doanh nghiệp nhỏ. Áp dụng Clean Architecture (4 lớp) và nguyên lý SOLID để đảm bảo codebase dễ dàng mở rộng và bảo trì.",
-    tags: ["C#", "ASP.NET Core", "Clean Architecture", "PostgreSQL", "Docker", "CQRS"],
-    category: "Backend",
-    image: proj3Img,
-    githubUrl: "https://github.com/anhkhoadev9/TaskFlowAPI",
-    challenge: "Đảm bảo mã nguồn hệ thống dễ bảo trì, dễ viết unit test và không bị phụ thuộc chặt chẽ giữa logic nghiệp vụ với thư viện bên ngoài.",
-    solution: "Thiết kế hệ thống theo mô hình Clean Architecture (4-layer: API, Application, Domain, Infrastructure). Tách biệt hoàn toàn các tầng và áp dụng Dependency Inversion (SOLID) để inject các dependency vào qua interface."
-  }
+  id: "task-management-api",
+  title: "Task Management Web API",
+  description: "Hệ thống quản lý công việc cho cá nhân và nhóm, hỗ trợ tạo task, phân công, theo dõi tiến độ và báo cáo hiệu suất.",
+  longDescription: "Dự án xây dựng hệ thống backend API quản lý công việc giúp cá nhân và team theo dõi tiến độ công việc hiệu quả. Hỗ trợ tạo và phân công task, quản lý trạng thái (To-do, In Progress, Done), theo dõi deadline và báo cáo tiến độ. Áp dụng Clean Architecture (4 lớp) và nguyên lý SOLID để đảm bảo hệ thống dễ mở rộng và bảo trì.",
+  tags: ["C#", "ASP.NET Core", "Clean Architecture", "PostgreSQL", "Docker", "CQRS"],
+  category: "Backend",
+  image: proj3Img,
+  githubUrl: "https://github.com/anhkhoadev9/WorkManagement",
+  challenge: "Thiết kế hệ thống quản lý công việc có khả năng mở rộng, dễ bảo trì và đảm bảo các module không phụ thuộc chặt chẽ vào nhau, đồng thời hỗ trợ nhiều luồng xử lý task khác nhau.",
+  solution: "Áp dụng Clean Architecture (4-layer: API, Application, Domain, Infrastructure) để tách biệt rõ ràng các tầng. Sử dụng CQRS để phân tách xử lý đọc/ghi, kết hợp Dependency Inversion giúp giảm coupling và tăng khả năng test, mở rộng hệ thống."
+}
 ];
 
 export const blogData: BlogPost[] = [
